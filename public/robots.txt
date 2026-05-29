@@ -1,0 +1,17 @@
+# https://www.robotstxt.org/robotstxt.html
+# Production robots.txt for ATK Designs Portfolio
+
+User-agent: *
+Allow: /
+
+# Prevent indexing of sensitive or system-specific paths
+Disallow: /admin/
+Disallow: /private/
+Disallow: /config/
+Disallow: /cache/
+Disallow: /tmp/
+Disallow: /api/
+
+# Host & Sitemap
+Host: https://www.atk-designs.com
+Sitemap: https://www.atk-designs.com/sitemap.xml
