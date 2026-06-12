@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -44,8 +43,12 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-28 md:h-32">
             <Link to="/" className="flex items-center">
               <img
-                src="/videos/images/atk logo@3x.png"
+                src="/videos/images/atk-logo-256.webp"
                 alt="ATK Logo"
+                width={256}
+                height={205}
+                decoding="async"
+                fetchPriority="high"
                 className="w-auto h-12 md:h-16 lg:h-20 object-contain"
               />
             </Link>
@@ -86,23 +89,15 @@ export default function Navbar() {
         </div>
       </nav>
 
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+      {mobileOpen && (
+          <div
             className="fixed inset-0 z-40 bg-background flex flex-col items-center justify-center md:hidden"
           >
             <div className="flex flex-col items-center gap-8">
-              {navLinks.map((link, i) => (
-                <motion.div
+              {navLinks.map((link) => (
+                <div
                   key={link.href}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 20 }}
-                  transition={{ delay: i * 0.08, duration: 0.4 }}
+                  className="opacity-0 animate-fade-in"
                 >
                   <Link
                     to={link.href}
@@ -111,12 +106,11 @@ export default function Navbar() {
                   >
                     {link.label}
                   </Link>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </>
   );
 }

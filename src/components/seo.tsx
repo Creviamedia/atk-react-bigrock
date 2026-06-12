@@ -47,7 +47,7 @@ export default function SEO({
   const siteTitle = "ATK Designs | Premium Footwear Strategy, Design & Brand Building";
   const defaultDescription = "ATK Designs offers high-end footwear strategy, footwear design, technical development, sourcing, and manufacturing QC audits from London to India.";
   const defaultKeywords = "footwear design, shoe designer, footwear strategy, shoe manufacturing, ATK Designs, Abdul Tawwab Khan";
-  const defaultImage = "/videos/images/atk logo@3x.png";
+  const defaultImage = "/videos/images/atk-logo-192.png";
   
   const formattedTitle = title ? `${title} | ATK Designs` : siteTitle;
   const currentDescription = description || defaultDescription;

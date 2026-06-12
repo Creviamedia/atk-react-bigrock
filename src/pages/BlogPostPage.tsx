@@ -211,7 +211,7 @@ export default function BlogPostPage() {
             name: 'ATK Designs',
             logo: {
               '@type': 'ImageObject',
-              url: 'https://www.atk-designs.com/videos/images/atk%20logo@3x.png',
+              url: 'https://www.atk-designs.com/videos/images/atk-logo-192.png',
             },
           },
           mainEntityOfPage: `https://www.atk-designs.com/blog/${blog.slug}`,
@@ -245,6 +245,8 @@ export default function BlogPostPage() {
       <img
         src={blog.image}
         alt={blog.title}
+        decoding="async"
+        sizes="(min-width: 1024px) 896px, calc(100vw - 48px)"
         className="w-full rounded-3xl mb-16 object-cover aspect-[16/9]"
       />
 

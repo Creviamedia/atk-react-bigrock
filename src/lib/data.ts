@@ -513,7 +513,7 @@ export const blogPosts: BlogPost[] = [
     date: 'May 29, 2026',
     readTime: '6 min read',
     category: 'Manufacturing',
-    image: '/videos/images/blog-img/atk blog 4.png',
+    image: '/videos/images/blog-img/atk-blog-4.webp',
     author: 'Abdul Tawwab Khan'
   },
   {
@@ -556,7 +556,7 @@ export const blogPosts: BlogPost[] = [
     date: 'May 29, 2026',
     readTime: '8 min read',
     category: 'Strategy',
-    image: '/videos/images/blog-img/atk blog 5.png',
+    image: '/videos/images/blog-img/atk-blog-5.webp',
     author: 'Abdul Tawwab Khan'
   },
   {
@@ -1173,7 +1173,7 @@ export const blogPosts: BlogPost[] = [
     date: 'June 5, 2026',
     readTime: '9 min read',
     category: 'Strategy',
-    image: '/videos/images/blog-img/blog-10.png',
+    image: '/videos/images/blog-img/blog-10.webp',
     author: 'Abdul Tawwab Khan'
   }
 ];

@@ -10,6 +10,7 @@ const videos = [
 export default function VideoShowcase() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const shouldLoadVideos = isInView && (typeof navigator === 'undefined' || navigator.userAgent !== 'ReactSnap');
 
   return (
     <section ref={ref} className="py-24 md:py-40 border-y border-border/30 bg-background">
@@ -42,14 +43,15 @@ export default function VideoShowcase() {
               transition={{ duration: 0.7, delay: index * 0.2 }}
               className="relative aspect-[4/5] rounded-3xl overflow-hidden bg-secondary group"
             >
-              <video 
-                autoPlay 
-                loop 
-                muted 
-                playsInline 
+              <video
+                autoPlay={shouldLoadVideos}
+                loop
+                muted
+                playsInline
+                preload="none"
                 className="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-700"
               >
-                <source src={video.src} type="video/mp4" />
+                {shouldLoadVideos && <source src={video.src} type="video/mp4" />}
               </video>
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <div className="absolute bottom-8 left-8 right-8 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">

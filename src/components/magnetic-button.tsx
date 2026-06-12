@@ -4,9 +4,7 @@ import {
   type MouseEvent,
   type ReactNode,
   useRef,
-  useState,
 } from 'react';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
 type MagneticButtonProps = {
@@ -21,27 +19,30 @@ type MagneticButtonProps = {
 export default function MagneticButton(props: MagneticButtonProps) {
   const { children, className = '', href, strength = 0.3, ...rest } = props;
   const ref = useRef<HTMLDivElement>(null);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
 
   const handleMouse = (e: MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
+    const target = ref.current;
+    if (!target || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     const { clientX, clientY } = e;
-    const { left, top, width, height } = ref.current.getBoundingClientRect();
+    const { left, top, width, height } = target.getBoundingClientRect();
     const x = (clientX - (left + width / 2)) * strength;
     const y = (clientY - (top + height / 2)) * strength;
-    setPosition({ x, y });
+    target.style.transform = `translate3d(${x}px, ${y}px, 0)`;
   };
 
-  const handleLeave = () => setPosition({ x: 0, y: 0 });
+  const handleLeave = () => {
+    if (ref.current) {
+      ref.current.style.transform = 'translate3d(0, 0, 0)';
+    }
+  };
 
   return (
-    <motion.div
+    <div
       ref={ref}
       onMouseMove={handleMouse}
       onMouseLeave={handleLeave}
-      animate={{ x: position.x, y: position.y }}
-      transition={{ type: 'spring', stiffness: 150, damping: 15, mass: 0.1 }}
-      className="inline-block"
+      className="inline-block transition-transform duration-300 ease-out will-change-transform"
     >
       {href ? (
         href.startsWith('/') ? (
@@ -72,6 +73,6 @@ export default function MagneticButton(props: MagneticButtonProps) {
           {children}
         </button>
       )}
-    </motion.div>
+    </div>
   );
 }

@@ -1,26 +1,47 @@
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { useEffect, useState } from 'react';
 import MagneticButton from './magnetic-button';
 
 export default function HeroSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
+  const [showVideo, setShowVideo] = useState(false);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isPrerender = navigator.userAgent === 'ReactSnap';
+
+    if (prefersReducedMotion || isPrerender) return;
+
+    const loadVideo = () => setShowVideo(true);
+    const win = window as typeof window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (win.requestIdleCallback) {
+      const idleId = win.requestIdleCallback(loadVideo, { timeout: 1400 });
+      return () => win.cancelIdleCallback?.(idleId);
+    }
+
+    const timeoutId = window.setTimeout(loadVideo, 900);
+    return () => window.clearTimeout(timeoutId);
+  }, []);
 
   return (
     <section
-      ref={ref}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background"
     >
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        className="absolute inset-0 w-full h-full object-cover"
-        aria-hidden="true"
-      >
-        <source src="/videos/website video home hero.mp4" type="video/mp4" />
-      </video>
+      {showVideo && (
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="none"
+          className="absolute inset-0 w-full h-full object-cover"
+          aria-hidden="true"
+        >
+          <source src="/videos/website video home hero.mp4" type="video/mp4" />
+        </video>
+      )}
 
       <div
         className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/75"
@@ -28,31 +49,25 @@ export default function HeroSection() {
       />
 
       <div className="relative z-10 text-left px-6 md:px-12 max-w-[1440px] mx-auto w-full">
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="font-heading text-4xl md:text-6xl lg:text-[5rem] leading-[1] tracking-tight mb-6"
+        <h1
+          className="font-heading text-4xl md:text-6xl lg:text-[5rem] leading-[1] tracking-tight mb-6 opacity-0 animate-fade-in"
+          style={{ animationDelay: '120ms' }}
         >
           ATK Designs, Craft Footwear designed for YOU.
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 1 }}
-          className="mt-8 md:mt-12 text-muted-foreground text-sm md:text-base max-w-2xl leading-relaxed"
+        <p
+          className="mt-8 md:mt-12 text-muted-foreground text-sm md:text-base max-w-2xl leading-relaxed opacity-0 animate-fade-in"
+          style={{ animationDelay: '260ms' }}
         >
           We are a footwear design consultancy built on 25+ years of global brand experience.
           From concept to commercially loved product, we help brands build identity, drive sales,
           and create design that resonates.
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 1.2 }}
-          className="mt-10 flex flex-col sm:flex-row items-start justify-start gap-6"
+        <div
+          className="mt-10 flex flex-col sm:flex-row items-start justify-start gap-6 opacity-0 animate-fade-in"
+          style={{ animationDelay: '380ms' }}
         >
           <MagneticButton
             href="/work"
@@ -68,22 +83,16 @@ export default function HeroSection() {
             Get In Touch
             <span className="w-1.5 h-1.5 rounded-full bg-foreground group-hover:bg-background transition-colors" />
           </MagneticButton>
-        </motion.div>
+        </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={isInView ? { opacity: 1 } : {}}
-        transition={{ delay: 1.5, duration: 0.6 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+      <div
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0 animate-fade-in"
+        style={{ animationDelay: '520ms' }}
       >
         <span className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground">Scroll</span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-          className="w-[1px] h-8 bg-foreground/30"
-        />
-      </motion.div>
+        <div className="w-[1px] h-8 bg-foreground/30 animate-bounce" />
+      </div>
     </section>
   );
 }

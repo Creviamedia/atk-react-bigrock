@@ -95,6 +95,9 @@ export default function BlogPage() {
                   <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-muted mb-8">
                     <img
                       src={post.image} alt={post.title}
+                      loading="lazy"
+                      decoding="async"
+                      sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
                       className="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700"
                     />
                     <div className="absolute top-4 left-4 bg-background/90 backdrop-blur-md border border-border/30 px-3 py-1 rounded-full text-[10px] tracking-widest uppercase font-medium">

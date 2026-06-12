@@ -23,8 +23,12 @@ export default function Footer() {
           <div className="md:col-span-2">
             <Link to="/" className="flex items-center">
               <img
-                src="/videos/images/atk logo@3x.png"
+                src="/videos/images/atk-logo-256.webp"
                 alt="ATK Logo"
+                width={256}
+                height={205}
+                loading="lazy"
+                decoding="async"
                 className="w-auto h-[60px] md:h-[80px] lg:h-[110px] object-contain"
               />
             </Link>

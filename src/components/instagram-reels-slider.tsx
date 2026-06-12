@@ -18,6 +18,7 @@ export default function InstagramReelsSlider({ url = DEFAULT_REEL_URL }: Instagr
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, margin: '-100px' });
   const isPrerender = typeof navigator !== 'undefined' && navigator.userAgent === 'ReactSnap';
+  const shouldLoadEmbed = isInView && !isPrerender;
   const [isLoaded, setIsLoaded] = useState(isPrerender);
 
   return (
@@ -114,12 +115,14 @@ export default function InstagramReelsSlider({ url = DEFAULT_REEL_URL }: Instagr
 
             {/* iframe: shifted -60px top, 600px tall → visible window = 60px to 460px = only video */}
             <div className="absolute inset-0 w-full h-full transform transition-transform duration-700 group-hover:scale-[1.02]">
-              {isPrerender ? (
+              {!shouldLoadEmbed ? (
                 <div className="absolute inset-0 flex items-center justify-center bg-card">
                   <Instagram className="w-12 h-12 text-white/60" />
                 </div>
               ) : (
                 <iframe src={getEmbedUrl(url)} onLoad={() => setIsLoaded(true)}
+                  title="ATK Designs Instagram reel"
+                  loading="lazy"
                   className="absolute left-0 w-full h-[600px] -top-[60px] border-0"
                   scrolling="no" allowTransparency
                   allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" />
