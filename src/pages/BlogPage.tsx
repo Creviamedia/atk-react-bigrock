@@ -9,7 +9,7 @@ import SEO from '@/components/seo';
 
 const categories = ['All', 'Strategy', 'Design & Tech', 'Manufacturing'];
 
-const MotionLink = motion(Link);
+const MotionLink = motion.create(Link);
 
 export default function BlogPage() {
   const heroRef = useRef(null);

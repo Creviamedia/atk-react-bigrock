@@ -2,9 +2,9 @@ import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 
 const videos = [
-  { src: '/videos/images/ATK slideshow 2.mp4', title: 'Concept' },
-  { src: '/videos/images/ATK slideshow 3.mp4', title: 'Design' },
-  { src: '/videos/images/ATK slideshow.mp4', title: 'Production' }
+  { src: '/videos/images/ATK slideshow 2.webm', title: 'Concept' },
+  { src: '/videos/images/ATK slideshow 3.webm', title: 'Design' },
+  { src: '/videos/images/ATK slideshow.webm', title: 'Production' }
 ];
 
 export default function VideoShowcase() {
@@ -51,7 +51,7 @@ export default function VideoShowcase() {
                 preload="none"
                 className="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-700"
               >
-                {shouldLoadVideos && <source src={video.src} type="video/mp4" />}
+                {shouldLoadVideos && <source src={video.src} type="video/webm" />}
               </video>
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <div className="absolute bottom-8 left-8 right-8 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">

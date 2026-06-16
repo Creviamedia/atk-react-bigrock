@@ -12,15 +12,15 @@ export default function WorkPage() {
 
   return (
     <div className="">
-      <SEO 
-        title="Footwear Design & Prototyping Portfolio" 
+      <SEO
+        title="Footwear Design & Prototyping Portfolio"
         description="Browse selected footwear design projects by Abdul Tawwab Khan, showcasing Velocity Runner, Rebel Deck skater sneaker, Terra Clog, and high-performance blueprints."
       />
       {/* Hero */}
       <section ref={heroRef} className="relative min-h-[80vh] flex items-end pt-32 pb-16 md:pb-24 w-full">
         <div className="absolute inset-0 z-0 overflow-hidden">
           <video autoPlay loop muted playsInline className="w-full h-full object-cover">
-            <source src="/videos/images/ATK slideshow 3.mp4" type="video/mp4" />
+            <source src="/videos/images/ATK slideshow 3.webm" type="video/webm" />
           </video>
         </div>
 
@@ -61,7 +61,7 @@ export default function WorkPage() {
           <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground mb-4">Clients & Partners</p>
           <h2 className="font-heading text-4xl md:text-6xl tracking-tight">BRAND COLLABORATIONS</h2>
         </div>
-        
+
         <div className="flex flex-wrap justify-center gap-x-12 gap-y-8 max-w-5xl mx-auto">
           {brands.map((brand, i) => (
             <motion.span
@@ -119,7 +119,7 @@ function ProjectCard({ project, index }: { project: any; index: number }) {
           />
           <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         </div>
-        
+
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="font-heading text-3xl md:text-4xl tracking-tight">{project.category}</h3>

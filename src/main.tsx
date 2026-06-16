@@ -5,6 +5,11 @@ import { HelmetProvider } from 'react-helmet-async';
 import App from './App';
 import './globals.css';
 
+const routerFuture = {
+  v7_startTransition: true,
+  v7_relativeSplatPath: true,
+} as const;
+
 const rootElement = document.getElementById('root')!;
 
 if (rootElement.hasChildNodes()) {
@@ -12,7 +17,7 @@ if (rootElement.hasChildNodes()) {
     rootElement,
     <React.StrictMode>
       <HelmetProvider>
-        <BrowserRouter>
+        <BrowserRouter future={routerFuture}>
           <App />
         </BrowserRouter>
       </HelmetProvider>
@@ -22,7 +27,7 @@ if (rootElement.hasChildNodes()) {
   ReactDOM.createRoot(rootElement).render(
     <React.StrictMode>
       <HelmetProvider>
-        <BrowserRouter>
+        <BrowserRouter future={routerFuture}>
           <App />
         </BrowserRouter>
       </HelmetProvider>

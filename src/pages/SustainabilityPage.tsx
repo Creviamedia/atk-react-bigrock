@@ -15,15 +15,15 @@ export default function SustainabilityPage() {
 
   return (
     <div className="">
-      <SEO 
-        title="Sustainable Footwear Sourcing & Value Chain" 
+      <SEO
+        title="Sustainable Footwear Sourcing & Value Chain"
         description="Learn how ATK Designs balances premium luxury style, physical durability, timeless shoe profiles, and eco-responsible leather & EVA materials."
       />
       {/* Hero */}
       <section ref={heroRef} className="relative min-h-[80vh] flex items-end pt-32 pb-16 md:pb-24 w-full">
         <div className="absolute inset-0 z-0 overflow-hidden">
           <video autoPlay loop muted playsInline className="w-full h-full object-cover">
-            <source src="/videos/images/ATK slideshow.mp4" type="video/mp4" />
+            <source src="/videos/images/ATK slideshow.webm" type="video/webm" />
           </video>
         </div>
 

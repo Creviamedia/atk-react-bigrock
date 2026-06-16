@@ -12,15 +12,15 @@ export default function ServicesPage() {
 
   return (
     <div className="">
-      <SEO 
-        title="Footwear Design & Development Services" 
+      <SEO
+        title="Footwear Design & Development Services"
         description="Explore end-to-end footwear design, strategy, prototype development, material sourcing, and factory QC oversight services led by Abdul Tawwab Khan."
       />
       {/* Hero */}
       <section ref={heroRef} className="relative min-h-[80vh] flex items-end pt-32 pb-16 md:pb-24 w-full">
         <div className="absolute inset-0 z-0 overflow-hidden">
           <video autoPlay loop muted playsInline className="w-full h-full object-cover">
-            <source src="/videos/images/ATK slideshow 2.mp4" type="video/mp4" />
+            <source src="/videos/images/ATK slideshow 2.webm" type="video/webm" />
           </video>
         </div>
 
